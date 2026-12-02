@@ -1,2 +1,1 @@
-# Digital-Image-Processing
-this repository covers all the image processing task during the course of Digital Image Processing
+# Digital-Image-Processing[dip outputs.pdf](https://github.com/user-attachments/files/35769148/dip.outputs.pdf)
