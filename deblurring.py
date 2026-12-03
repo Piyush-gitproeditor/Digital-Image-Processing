@@ -12,42 +12,20 @@ if img is None:
 # Normalize image between 0 and 1
 img = img.astype(np.float32) / 255.0
 
-# --------------------------------
-# 1. CREATE MOTION BLUR KERNEL
-# --------------------------------
 
 def motion_kernel(size=15):
-
     kernel = np.zeros((size, size), dtype=np.float32)
-
     kernel[size // 2, :] = 1
-
     kernel = kernel / kernel.sum()
-
     return kernel
 
 psf = motion_kernel(15)
 
-# --------------------------------
-# 2. APPLY MOTION BLUR
-# --------------------------------
-
-blurred = cv2.filter2D(
-    img, -1, psf
-)
+blurred = cv2.filter2D(img, -1, psf)
 
 # Add Gaussian noise
-noise = np.random.normal(
-    0, 0.01, img.shape
-).astype(np.float32)
-
-blurred = np.clip(
-    blurred + noise, 0, 1
-)
-
-# --------------------------------
-# 3. WIENER FILTERING
-# --------------------------------
+noise = np.random.normal(0, 0.01, img.shape).astype(np.float32)
+blurred = np.clip(blurred + noise, 0, 1)
 
 def wiener_filter(image, psf, K=0.002):
 
@@ -96,10 +74,6 @@ def wiener_filter(image, psf, K=0.002):
 restored = wiener_filter(
     blurred, psf, K=0.002
 )
-
-# --------------------------------
-# 4. DISPLAY RESULTS
-# --------------------------------
 
 plt.figure(figsize=(12, 5))
 
